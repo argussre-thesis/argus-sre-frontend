@@ -7,6 +7,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { InvestigationPicker } from '@/features/incidents/components/InvestigationPicker'
 import { InvestigationSummary } from '@/features/incidents/components/InvestigationSummary'
 import { RcaReport } from '@/features/incidents/components/RcaReport'
+import { ToolCalls } from '@/features/incidents/components/ToolCalls'
 import { useInvestigateIncident, useInvestigations } from '@/features/incidents/hooks'
 import { useCurrentOrganization } from '@/features/settings/hooks'
 import type { Incident } from '@/types/incident'
@@ -72,6 +73,7 @@ export function IncidentInvestigation({ incident }: Props) {
       <div className="flex flex-col gap-4">
         <InvestigationSummary investigation={shown} effort={org.data?.investigationLevel} />
         {shown.report && <RcaReport report={shown.report} />}
+        {shown.status !== 'running' && <ToolCalls key={shown.id} investigationId={shown.id} />}
       </div>
     )
   }
