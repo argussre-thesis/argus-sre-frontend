@@ -4,14 +4,13 @@ import { StatusBadge } from '@/components/common/StatusBadge'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { investigationStatus } from '@/lib/status'
 import type { Investigation } from '@/types/investigation'
-import type { AgentLevel } from '@/types/organization'
 
 type Props = {
   investigation: Investigation
-  effort?: AgentLevel
 }
 
-export function InvestigationSummary({ investigation, effort }: Props) {
+export function InvestigationSummary({ investigation }: Props) {
+  const { effort } = investigation
   return (
     <div className="flex flex-col gap-4">
       <dl className="flex flex-wrap gap-x-8 gap-y-4 text-sm">

@@ -9,7 +9,6 @@ import { InvestigationSummary } from '@/features/incidents/components/Investigat
 import { RcaReport } from '@/features/incidents/components/RcaReport'
 import { ToolCalls } from '@/features/incidents/components/ToolCalls'
 import { useInvestigateIncident, useInvestigations } from '@/features/incidents/hooks'
-import { useCurrentOrganization } from '@/features/settings/hooks'
 import type { Incident } from '@/types/incident'
 
 type Props = {
@@ -28,7 +27,6 @@ function whyNotInvestigable(incident: Incident) {
 export function IncidentInvestigation({ incident }: Props) {
   const investigations = useInvestigations(incident.id)
   const investigate = useInvestigateIncident(incident.id)
-  const org = useCurrentOrganization()
   // null = follow the newest run, so a new one shows up by itself.
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const latest = investigations.data?.[0]
@@ -71,7 +69,7 @@ export function IncidentInvestigation({ incident }: Props) {
     }
     return (
       <div className="flex flex-col gap-4">
-        <InvestigationSummary investigation={shown} effort={org.data?.investigationLevel} />
+        <InvestigationSummary investigation={shown} />
         {shown.report && <RcaReport report={shown.report} />}
         {shown.status !== 'running' && <ToolCalls key={shown.id} investigationId={shown.id} />}
       </div>
