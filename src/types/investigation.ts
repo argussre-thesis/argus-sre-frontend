@@ -15,3 +15,19 @@ export type Investigation = {
   startedAt: string
   finishedAt: string | null
 }
+
+export type ToolCall = {
+  id: string
+  name: string
+  args: Record<string, unknown>
+}
+
+// LangChain's stored message, as the agent saved it. Only the fields the UI reads.
+export type InvestigationMessage = {
+  seq: number
+  data: {
+    type: 'human' | 'ai' | 'tool'
+    data: { tool_calls?: ToolCall[] }
+  }
+  createdAt: string
+}

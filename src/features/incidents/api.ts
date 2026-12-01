@@ -1,6 +1,6 @@
 import { apiRequest } from '@/lib/api-client'
 import type { IncidentDetail, IncidentFilters, IncidentPage } from '@/types/incident'
-import type { Investigation } from '@/types/investigation'
+import type { Investigation, InvestigationMessage } from '@/types/investigation'
 
 export function listIncidents(
   orgId: string,
@@ -45,4 +45,11 @@ export async function listInvestigations(orgId: string, incidentId: string) {
     `/organizations/${encodeURIComponent(orgId)}/incidents/${encodeURIComponent(incidentId)}/investigations`,
   )
   return investigations
+}
+
+export async function listInvestigationMessages(orgId: string, investigationId: string) {
+  const { messages } = await apiRequest<{ messages: InvestigationMessage[] }>(
+    `/organizations/${encodeURIComponent(orgId)}/investigations/${encodeURIComponent(investigationId)}/messages`,
+  )
+  return messages
 }

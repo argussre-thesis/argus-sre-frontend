@@ -5,6 +5,7 @@ import {
   getIncident,
   investigateIncident,
   listIncidents,
+  listInvestigationMessages,
   listInvestigations,
   resolveIncident,
 } from '@/features/incidents/api'
@@ -107,5 +108,16 @@ export function useInvestigateIncident(incidentId: string) {
       queryClient.invalidateQueries({
         queryKey: ['incidents', 'investigations', orgId, incidentId],
       }),
+  })
+}
+
+// Only fetched for finished runs, whose transcript no longer changes.
+export function useInvestigationToolCalls(investigationId: string) {
+  const orgId = useOrgId()
+  return useQuery({
+    queryKey: ['incidents', 'investigation-messages', orgId, investigationId],
+    queryFn: () => listInvestigationMessages(orgId, investigationId),
+    staleTime: Infinity,
+    select: (messages) => messages.flatMap((message) => message.data.data.tool_calls ?? []),
   })
 }
