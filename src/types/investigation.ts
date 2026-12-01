@@ -1,3 +1,5 @@
+import type { AgentLevel } from '@/types/organization'
+
 export type InvestigationStatus = 'running' | 'done' | 'failed'
 
 export type Investigation = {
@@ -5,8 +7,8 @@ export type Investigation = {
   tenantId: string
   incidentId: string
   cluster: string
-  model: string
-  effort: string
+  // The level this run used, not the org's current setting. Null for an unknown model.
+  effort: AgentLevel | null
   status: InvestigationStatus
   // Markdown RCA, null until done.
   report: string | null
